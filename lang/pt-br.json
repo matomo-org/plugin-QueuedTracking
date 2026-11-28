@@ -27,6 +27,8 @@
         "RedisHostFieldTitle": "Host Redis ou soquete unix",
         "RedisPasswordFieldHelp": "Senha definida no servidor Redis, se houver. O Redis pode ser configurado para exigir uma senha antes de permitir que clientes executem comandos.",
         "RedisPasswordFieldTitle": "Senha do Redis",
+        "RedisPersistentConnectionFieldHelp": "Reutilize uma única conexão Redis por processo PHP, em vez de abrir uma nova a cada solicitação de rastreamento. Isso economiza uma conexão (bem como um handshake TLS, caso a conexão seja feita via TLS) por solicitação. Válido apenas para instâncias Redis autônomas (standalone); requer a extensão phpredis.",
+        "RedisPersistentConnectionFieldTitle": "Use uma conexão persistente com o Redis",
         "RedisPortFieldHelp": "Porta em que o servidor Redis está sendo executado. O valor deve estar entre 1 e 65535. Use 0 se estiver utilizando um socket Unix para se conectar ao servidor Redis.",
         "RedisPortFieldTitle": "Porto do Redis",
         "RedisTimeoutFieldHelp": "Tempo limite de conexão com o Redis em segundos. \"0.0\" significa ilimitado. Pode ser um valor de ponto flutuante, por exemplo, \"2.5\", para um tempo limite de conexão de 2,5 segundos.",
