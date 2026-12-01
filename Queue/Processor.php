@@ -92,7 +92,7 @@ class Processor
         $this->numMinQueueIterations = (int) $numMinQueueIterations;
     }
 
-    public function process(Tracker $tracker = null)
+    public function process(?Tracker $tracker = null)
     {
         $tracker = $tracker ?: new Tracker();
 

@@ -1,5 +1,8 @@
 ## Changelog
 
+5.2.4
+- Fixed PHP 8.4 deprecation notices
+
 5.2.3 - 2026-11-23
 - Added the `redisPersistentConnection` setting to reuse one Redis connection per PHP process instead of connecting on every tracking request
 
