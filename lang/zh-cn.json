@@ -8,7 +8,7 @@
         "ExceptionValueIsNotInt": "这个值不是整数",
         "MasterNameFieldHelp": "只有在启用 Sentinel 时才需要配置 Sentinel 主节点名称。",
         "MasterNameFieldTitle": "Redis Sentinel 主节点名称",
-        "MultipleServersOnlyConfigurableIfSentinelEnabled": "仅在启用Redis Sentinel时才能配置多个主机或端口。 查看插件自述文件，以了解如何启用Sentinel。",
+        "MultipleServersOnlyConfigurableIfSentinelEnabled": "仅在启用 Redis Sentinel 时才能配置多个主机或端口。插件 README 中说明了具体方法。",
         "NumHostsNotMatchNumPorts": "配置的主机数量与配置的端口数量不匹配。",
         "NumRequestsToProcessFieldHelp": "定义一次从队列中取出并处理多少个请求。请输入大于或等于 1 的数字。",
         "NumRequestsToProcessFieldTitle": "一批处理的请求数",
