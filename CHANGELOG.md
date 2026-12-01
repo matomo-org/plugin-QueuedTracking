@@ -1,4 +1,7 @@
 ## Changelog
+6.0.7
+- Fixed PHP 8.4 deprecation notices
+
 6.0.6 - 2026-11-30
 - Updated translations
 
