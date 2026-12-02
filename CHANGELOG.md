@@ -1,5 +1,6 @@
 ## Changelog
 6.0.7
+- Fixed the requests following one that a plugin rejects with a client error, such as a `BadRequestException`, in a queued request set being lost; the rejected request is now skipped on its own, like an invalid request, instead of being logged as a warning
 - Fixed PHP 8.4 deprecation notices
 
 6.0.6 - 2026-11-30
