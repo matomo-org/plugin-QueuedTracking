@@ -11,6 +11,7 @@ namespace Piwik\Plugins\QueuedTracking\tests\Framework\Mock;
 
 use Piwik\Exception\InvalidRequestParameterException;
 use Piwik\Exception\PluginDeactivatedException;
+use Piwik\Exception\PluginNotFoundException;
 use Piwik\Http\BadRequestException;
 use Piwik\NoAccessException;
 use Piwik\Tracker\Db\DbException;
@@ -64,6 +65,10 @@ class Tracker extends \Piwik\Tests\Framework\Mock\Tracker
 
         if (!empty($allParams['forcePluginDeactivated'])) {
             throw new PluginDeactivatedException('ForcedPlugin');
+        }
+
+        if (!empty($allParams['forcePluginNotFound'])) {
+            throw new PluginNotFoundException('ForcedPlugin');
         }
 
         if (!empty($allParams['forceTypeError'])) {

@@ -545,6 +545,16 @@ class HandlerTest extends IntegrationTestCase
         $this->assertSame([0], $this->getIndexes($requestSet));
     }
 
+    public function testProcessShouldFailOnAPluginNotFoundAsItIsNoClientError()
+    {
+        $requestSet = $this->buildRequestSetFromParams([[], ['forcePluginNotFound' => 1], []]);
+
+        $this->processExpectingAnError($requestSet);
+
+        $this->assertTrue($this->handler->hasErrors());
+        $this->assertSame([0], $this->getIndexes($requestSet));
+    }
+
     public function testProcessShouldLeaveOutRequestsForUnknownSitesAndInvalidRequestsOfTheSameSet()
     {
         $requestSet = $this->buildRequestSetFromParams([['idsite' => '0'], [], ['forceInvalidRequest' => 1], [], ['idsite' => '99']]);
