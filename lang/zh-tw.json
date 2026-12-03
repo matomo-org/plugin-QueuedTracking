@@ -27,6 +27,8 @@
         "RedisHostFieldTitle": "Redis 主機或 unix socket",
         "RedisPasswordFieldHelp": "Redis 伺服器上所設定的密碼（如果有）。Redis 可以設定為要求客戶端先通過密碼驗證，才能執行指令。",
         "RedisPasswordFieldTitle": "Redis 密碼",
+        "RedisPersistentConnectionFieldHelp": "每個 PHP 程序重複使用同一個 Redis 連線，而不是為每個追蹤請求都開啟新連線。每個請求可省下一次連線（透過 TLS 連線時也可省下一次 TLS 交握）。僅適用於獨立式 Redis，且需要 phpredis 擴充功能。",
+        "RedisPersistentConnectionFieldTitle": "使用持續性 Redis 連線",
         "RedisPortFieldHelp": "Redis 伺服器執行的連接埠，數值應介於 1 到 65535 之間。如果你使用 unix socket 連線到 Redis 伺服器，請填 0。",
         "RedisPortFieldTitle": "Redis 連接埠",
         "RedisTimeoutFieldHelp": "Redis 連線逾時秒數。「0.0」代表不限制。可以是小數，例如「2.5」代表逾時 2.5 秒。",
