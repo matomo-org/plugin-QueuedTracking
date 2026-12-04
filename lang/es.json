@@ -27,6 +27,8 @@
         "RedisHostFieldTitle": "Hospedaje Redis o zócalo unix",
         "RedisPasswordFieldHelp": "Contraseña establecida en el servidor Redis, si la hay. Redis puede ser instruida para requerir una contraseña antes de permitir a los clientes ejecutar comandos.",
         "RedisPasswordFieldTitle": "Contraseña de Redis",
+        "RedisPersistentConnectionFieldHelp": "Reutiliza una conexión a Redis por proceso PHP en lugar de abrir una nueva para cada solicitud de seguimiento. Evita establecer una conexión (y realizar una negociación TLS al conectarse mediante TLS) por solicitud. Solo para Redis en modo independiente; requiere la extensión phpredis.",
+        "RedisPersistentConnectionFieldTitle": "Usar una conexión persistente a Redis",
         "RedisPortFieldHelp": "Puerto en el que se ejecuta el servidor Redis. El valor estaría entre 1 y 65.535. Utilice 0 si está utilizando un zócalo unix para conectarse al servidor Redis.",
         "RedisPortFieldTitle": "Puerto Redis",
         "RedisTimeoutFieldHelp": "Vencimiento de conexión Redis en segundos. “0.0” significa sin límite. Puede ser flotante p.ej, “2.5” para un vencimiento de conexión en 2'5 segundos.",
