@@ -1,6 +1,6 @@
 ## Changelog
 
-5.2.4
+5.2.4 - 2026-12-07
 - Fixed PHP 8.4 deprecation notices
 
 5.2.3 - 2026-11-23
