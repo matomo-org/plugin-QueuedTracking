@@ -27,6 +27,8 @@
         "RedisHostFieldTitle": "Redis sunucusu ya da unix soketi",
         "RedisPasswordFieldHelp": "Varsa, Redis sunucusunda ayarlanmış parola. İstemcilerin komutları yürütmesine izin vermeden önce Redis sunucusu için bir parola gerektiği belirtilebilir.",
         "RedisPasswordFieldTitle": "Redis parolası",
+        "RedisPersistentConnectionFieldHelp": "Her izleme isteği için yeni bir Redis bağlantısı açmak yerine her PHP işlemi için tek bir bağlantı yeniden kullanılır. Böylece her istekte bir bağlantı (TLS üzerinden bağlanırken bir de TLS el sıkışması) kazanılır. Yalnızca bağımsız Redis ile çalışır ve phpredis eklentisi gerekir.",
+        "RedisPersistentConnectionFieldTitle": "Kalıcı bir Redis bağlantısı kullanılsın",
         "RedisPortFieldHelp": "Redis sunucusunun çalıştığı bağlantı noktası. Değer 1 ile 65535 arasında olmalıdır. Redis sunucusuna bağlanmak için unix soketi kullanıyorsanız 0 kullanın.",
         "RedisPortFieldTitle": "Redis bağlantı noktası",
         "RedisTimeoutFieldHelp": "Saniye olarak Redis bağlantı zaman aşımı. “0.0” sınırsız anlamına gelir. Bir ondalık sayı olabilir, örneğin 2.5 saniyelik bir bağlantı zaman aşımı için “2.5”.",
