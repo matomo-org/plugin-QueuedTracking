@@ -27,6 +27,8 @@
         "RedisHostFieldTitle": "Host Redis atau socket unix",
         "RedisPasswordFieldHelp": "Kata sandi yang ditetapkan pada server Redis, jika ada. Redis dapat diperintahkan untuk memerlukan kata sandi sebelum mengizinkan klien menjalankan perintah.",
         "RedisPasswordFieldTitle": "Kata sandi Redis",
+        "RedisPersistentConnectionFieldHelp": "Gunakan ulang satu koneksi Redis per proses PHP alih-alih membuka koneksi baru untuk setiap permintaan pelacakan. Menghemat satu koneksi (dan satu TLS handshake saat terhubung melalui TLS) per permintaan. Hanya untuk Redis mandiri, memerlukan ekstensi phpredis.",
+        "RedisPersistentConnectionFieldTitle": "Gunakan koneksi Redis persisten",
         "RedisPortFieldHelp": "Port tempat server Redis berjalan. Nilai harus antara 1 dan 65535. Gunakan 0 jika Anda menggunakan socket unix untuk terhubung ke server Redis.",
         "RedisPortFieldTitle": "Port Redis",
         "RedisTimeoutFieldHelp": "Timeout koneksi Redis dalam detik. \"0.0\" berarti tanpa batas. Dapat berupa bilangan desimal misalnya \"2.5\" untuk timeout koneksi 2,5 detik.",
