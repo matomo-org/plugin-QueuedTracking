@@ -27,6 +27,8 @@
         "RedisHostFieldTitle": "RedisホストまたはUNIXソケット",
         "RedisPasswordFieldHelp": "Redis サーバーに設定されたパスワード（存在する場合）。Redis は、クライアントがコマンドを実行する前にパスワードの入力を要求するよう指示することができます。",
         "RedisPasswordFieldTitle": "Redisのパスワード",
+        "RedisPersistentConnectionFieldHelp": "トラッキングリクエストごとに新しい接続を開く代わりに、PHP プロセスごとに1つの Redis 接続を再利用します。リクエストごとに1回分の接続（TLS 経由で接続する場合は TLS ハンドシェイクも）を節約できます。スタンドアロンの Redis のみ対応で、phpredis 拡張機能が必要です。",
+        "RedisPersistentConnectionFieldTitle": "Redis の永続接続を使用",
         "RedisPortFieldHelp": "Redisサーバーが動作しているポート。値は1から65535の間で指定してください。Redisサーバーに接続するためにUnixソケットを使用している場合は0を使用してください。",
         "RedisPortFieldTitle": "Redis ポート",
         "RedisTimeoutFieldHelp": "Redis の接続タイムアウト（秒単位）。「0.0」は無制限を意味します。接続タイムアウトを 2.5 秒にする場合は「2.5」のように小数も指定できます。",
