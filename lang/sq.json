@@ -1,5 +1,6 @@
 {
     "QueuedTracking": {
+        "AvailableRedisBackendTypeCluster": "Cluster",
         "AvailableRedisBackendTypeSentinel": "Sentinel",
         "AvailableRedisBackendTypeStandAlone": "Më vete",
         "BackendSettingFieldHelp": "Përzgjidhni mekanizmin e pasmë që doni të përdoret për këtë veçori. Nëse s’keni përvojë me Redis, ose s’është i pranishëm në shërbyesin tuaj, rekomandojmë përdorimin e Mysql-së.",
@@ -26,6 +27,8 @@
         "RedisHostFieldTitle": "Strehë Redis, ose socket Unix",
         "RedisPasswordFieldHelp": "Fjalëkalim i caktuar te shërbyesi Redis, në pastë. Redis mund të udhëzohet të kërkojë një fjalëkalim, para se të lejojë klientë të ekzekutojnë urdhra.",
         "RedisPasswordFieldTitle": "Fjalëkalim për Redis",
+        "RedisPersistentConnectionFieldHelp": "Ripërdor një lidhje Redis për çdo proces PHP, në vend se të hapet një e re për çdo kërkesë ndjekjeje. Kursen një lidhje (dhe një duarshtrëngim TLS, kur lidhja bëhet përmes TLS-je) për çdo kërkesë. Vetëm për Redis “Më vete”, lyp zgjerimin phpredis.",
+        "RedisPersistentConnectionFieldTitle": "Përdor një lidhje të qëndrueshme Redis",
         "RedisPortFieldHelp": "Porta në të cilën xhiron shërbyesi Redis. Vlera duhet të jetë mes 1 dhe 65535.Përdorni 0, nëse po përdorni një socket Unix për t’u lidhur me shërbyesin Redis.",
         "RedisPortFieldTitle": "Portë Redis",
         "RedisTimeoutFieldHelp": "Mbarim kohe lidhjeje Redis, në sekonda. “0.0” do të thotë e pakufizuar. Mund të jetë numër dhjetor, p.sh., “2.5” për një mbarim kohe prej 2.5 sekondash për lidhjen.",
