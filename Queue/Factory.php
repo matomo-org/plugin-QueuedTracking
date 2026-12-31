@@ -58,6 +58,11 @@ class Factory
             return new Queue\Backend\MySQL();
         }
 
+        return self::makeRedisBackendFromSettings($settings);
+    }
+
+    public static function makeRedisBackendFromSettings(SystemSettings $settings): Queue\Backend\Redis
+    {
         $host     = $settings->redisHost->getValue();
         $port     = $settings->redisPort->getValue();
         $timeout  = $settings->redisTimeout->getValue();

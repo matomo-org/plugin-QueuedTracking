@@ -1,6 +1,7 @@
 ## Changelog
 6.0.11
 - Added the settings `redisUsername` and `redisKeyPrefix` to use a standalone Redis or Valkey server with ACL users, for example on shared hosting
+- Added a button to the plugin settings to test the Redis connection before saving
 - Enabling the queue now fails with an error if the Redis user is not allowed to use the queue, instead of tracking requests being lost afterwards
 - A user of a standalone Redis no longer needs permission to run `INFO` and `CONFIG`
 

@@ -13,6 +13,8 @@ namespace Piwik\Plugins\QueuedTracking;
 use Piwik\Plugins\QueuedTracking\Settings\NumWorkers;
 use Piwik\Settings\Setting;
 use Piwik\Settings\FieldConfig;
+use Piwik\Settings\Storage\Backend\NullBackend;
+use Piwik\Settings\Storage\Storage;
 use Piwik\Plugins\QueuedTracking\Queue\Factory;
 use Piwik\Piwik;
 use Exception;
@@ -24,6 +26,19 @@ use Piwik\Validators\NumberRange;
  */
 class SystemSettings extends \Piwik\Settings\Plugin\SystemSettings
 {
+    /** The settings that are sent to test the connection. */
+    public const REDIS_CONNECTION_SETTINGS = [
+        'useWhatRedisBackendType',
+        'sentinelMasterName',
+        'usePasswordForSentinelInstances',
+        'redisHost',
+        'redisPort',
+        'redisDatabase',
+        'redisKeyPrefix',
+        'redisUsername',
+        'redisPassword',
+    ];
+
     /** @var Setting */
     public $backend;
 
@@ -50,6 +65,9 @@ class SystemSettings extends \Piwik\Settings\Plugin\SystemSettings
 
     /** @var Setting */
     public $redisPassword;
+
+    /** @var Setting */
+    public $redisConnectionTest;
 
     /** @var Setting */
     public $queueEnabled;
@@ -104,6 +122,7 @@ class SystemSettings extends \Piwik\Settings\Plugin\SystemSettings
         $this->redisPersistentConnection = $this->createRedisPersistentConnectionSetting();
         $this->redisUsername = $this->createRedisUsernameSetting();
         $this->redisPassword = $this->createRedisPasswordSetting();
+        $this->redisConnectionTest = $this->createRedisConnectionTestSetting();
         $this->queueEnabled = $this->createQueueEnabledSetting();
         $this->numQueueWorkers = $this->createNumberOfQueueWorkerSetting();
         $this->numRequestsToProcess = $this->createNumRequestsToProcessSetting();
@@ -282,6 +301,24 @@ class SystemSettings extends \Piwik\Settings\Plugin\SystemSettings
             $field->inlineHelp = Piwik::translate('QueuedTracking_RedisPasswordFieldHelp') . '</br>';
             $field->validators[] = new CharacterLength(null, 128);
         });
+    }
+
+    /**
+     * Not an actual setting, it only shows a button to test the connection and is never stored.
+     */
+    private function createRedisConnectionTestSetting()
+    {
+        $setting = $this->makeSetting('redisConnectionTest', $default = '', FieldConfig::TYPE_STRING, function (FieldConfig $field) {
+            $field->title = Piwik::translate('QueuedTracking_ConnectionTestTitle');
+            $field->condition = 'backend=="redis"';
+            $field->uiControl = FieldConfig::UI_CONTROL_TEXT;
+            $field->uiControlAttributes = array('settings' => self::REDIS_CONNECTION_SETTINGS);
+            $field->customFieldComponent = array('plugin' => 'QueuedTracking', 'name' => 'ConnectionTest');
+            $field->inlineHelp = Piwik::translate('QueuedTracking_ConnectionTestHelp') . '</br>';
+        });
+        $setting->setStorage(new Storage(new NullBackend('QueuedTracking_redisConnectionTest')));
+
+        return $setting;
     }
 
     private function createRedisPersistentConnectionSetting()

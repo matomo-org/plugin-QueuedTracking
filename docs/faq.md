@@ -126,6 +126,8 @@ on the amount of requests you are importing.
 
 __How can I test my Redis / MySQL / QueuedTracking setup in case I'm getting errors?__
 
+For Redis, the plugin settings have a button "Test connection", which checks the entered settings before you save them.
+
 There is a command to test some the connection to Redis as well as some needed features: `./console queuedtracking:test`.
 
 It might directly give you an error message if something goes wrong that helps you to resolve the issue. If your queue
