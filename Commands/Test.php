@@ -74,8 +74,10 @@ class Test extends ConsoleCommand
         $output->writeln('Host: ' . $settings->redisHost->getValue());
         $output->writeln('Port: ' . $settings->redisPort->getValue());
         $output->writeln('Timeout: ' . $settings->redisTimeout->getValue());
+        $output->writeln('Username (standalone Redis only): ' . $settings->redisUsername->getValue());
         $output->writeln('Password: ' . $settings->redisPassword->getValue());
         $output->writeln('Database: ' . $settings->redisDatabase->getValue());
+        $output->writeln('KeyPrefix (standalone Redis only): ' . $settings->redisKeyPrefix->getValue());
         $output->writeln('PersistentConnection (standalone Redis only): ' . (int) $settings->redisPersistentConnection->getValue());
         $output->writeln('RedisBackendType: ' . $settings->getRedisType());
         $output->writeln('SentinelMasterName: ' . $settings->sentinelMasterName->getValue());
@@ -112,7 +114,7 @@ class Test extends ConsoleCommand
             $evictionPolicy = $this->getRedisConfig($redis, 'maxmemory-policy');
             $output->writeln('MaxMemory Eviction Policy config: ' . $evictionPolicy);
 
-            if ($evictionPolicy !== 'allkeys-lru' && $evictionPolicy !== 'noeviction') {
+            if ($evictionPolicy !== '' && $evictionPolicy !== 'allkeys-lru' && $evictionPolicy !== 'noeviction') {
                 $output->writeln(
                     '<error>The eviction policy can likely lead to errors when memory is low. We recommend to use eviction policy <comment>allkeys-lru</comment> or alternatively <comment>noeviction</comment>.' .
                     ' Read more here: http://redis.io/topics/lru-cache</error>'
@@ -229,6 +231,10 @@ class Test extends ConsoleCommand
             unset($config[0]);
         } else {
             $config = $redis->config('GET', $configName);
+        }
+
+        if (empty($config)) {
+            return ''; // the Redis user may not be allowed to read the config
         }
 
         $value = strtolower(array_shift($config));

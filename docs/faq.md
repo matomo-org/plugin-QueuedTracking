@@ -126,6 +126,8 @@ on the amount of requests you are importing.
 
 __How can I test my Redis / MySQL / QueuedTracking setup in case I'm getting errors?__
 
+For Redis, the plugin settings have a button "Test connection", which checks the entered settings before you save them.
+
 There is a command to test some the connection to Redis as well as some needed features: `./console queuedtracking:test`.
 
 It might directly give you an error message if something goes wrong that helps you to resolve the issue. If your queue
@@ -183,6 +185,17 @@ redisPersistentConnection = 1
 ```
 
 Each PHP-FPM worker then keeps its own connection, so Redis sees up to `pm.max_children` connections per server.
+
+__Can I use a Redis or Valkey server with ACL users, for example on shared hosting?__
+
+Yes, for a standalone Redis (not Sentinel or Cluster). Enter the username and the password of the ACL user in the plugin
+settings. The password may stay empty if the user does not need one. If the user may only access keys that start with a
+certain prefix, enter a matching "Redis key prefix". Choose a different prefix than the one of any cache on the same server, as clearing the cache could
+delete the queue.
+
+The user needs permission to run `AUTH`, `ECHO`, `SELECT`, `RPUSH`, `LRANGE`, `LTRIM`, `LLEN`, `SET`, `GET`, `DEL`, `EXPIRE`, `PTTL` and
+`EVAL`. When you enable the queue, Matomo checks that the queue can be written and read. `INFO`, `CONFIG` and `KEYS` are optional:
+without them, the console commands cannot show the server version, memory usage and acquired locks.
 
 __Are there any known issues?__
 

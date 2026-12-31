@@ -25,6 +25,16 @@ class Redis implements Backend
     protected $password;
 
     /**
+     * @var string
+     */
+    private $username = '';
+
+    /**
+     * @var string
+     */
+    private $keyPrefix = '';
+
+    /**
      * @var int|null
      */
     protected $database;
@@ -50,7 +60,9 @@ class Redis implements Backend
     {
         $this->connectIfNeeded();
 
-        $server = $this->redis->info('server');
+        $server = $this->getInfoIfPermitted(function () {
+            return $this->redis->info('server');
+        });
 
         if (empty($server)) {
             return '';
@@ -72,9 +84,25 @@ class Redis implements Backend
     {
         $this->connectIfNeeded();
 
-        $memory = $this->redis->info('memory');
+        return $this->getInfoIfPermitted(function () {
+            return $this->redis->info('memory');
+        });
+    }
 
-        return $memory;
+    /**
+     * INFO is not needed to queue requests, and Redis users with restricted permissions are often not allowed to run it.
+     */
+    private function getInfoIfPermitted(callable $getInfo): array
+    {
+        try {
+            return $getInfo() ?: [];
+        } catch (\Exception $e) {
+            if (strpos($e->getMessage(), 'NOPERM') !== 0) {
+                throw $e;
+            }
+        }
+
+        return [];
     }
 
     /**
@@ -219,7 +247,19 @@ end';
     {
         $this->connectIfNeeded();
 
-        return $this->redis->keys($pattern) ?: [];
+        return $this->removeKeyPrefix($this->redis->keys($pattern) ?: []);
+    }
+
+    /**
+     * phpredis adds the prefix to the pattern but does not remove it from the keys it returns.
+     */
+    private function removeKeyPrefix(array $keys): array
+    {
+        $length = strlen($this->keyPrefix);
+
+        return array_map(function ($key) use ($length) {
+            return substr($key, $length);
+        }, $keys);
     }
 
     public function expireIfKeyHasValue($key, $value, $ttlInSeconds)
@@ -274,8 +314,13 @@ end';
             $success = $this->redis->connect($this->host, $this->port, $this->timeout, null, 100);
         }
 
-        if ($success && !empty($this->password)) {
-            $success = $this->redis->auth($this->password);
+        $credentials = $this->getCredentials();
+        if ($success && !empty($credentials)) {
+            $success = $this->redis->auth($credentials);
+        }
+
+        if ($this->keyPrefix !== '') {
+            $this->redis->setOption(\Redis::OPT_PREFIX, $this->keyPrefix);
         }
 
         if (!empty($this->database) || 0 === $this->database) {
@@ -320,6 +365,31 @@ end';
     public function setDatabase($database)
     {
         $this->database = $database;
+    }
+
+    public function setUsername($username)
+    {
+        $this->username = (string) $username;
+    }
+
+    public function setKeyPrefix($keyPrefix)
+    {
+        $this->keyPrefix = (string) $keyPrefix;
+    }
+
+    /**
+     * Without a username only the password is sent, which logs in the default user and also works before Redis 6. An ACL
+     * user is always sent with a password, even an empty one, as the user may not need any.
+     *
+     * @return array|string|null
+     */
+    private function getCredentials()
+    {
+        if ($this->username === '') {
+            return $this->password;
+        }
+
+        return [$this->username, (string) $this->password];
     }
 
     public function setUsePersistentConnection($persistent)
