@@ -40,7 +40,13 @@ class SystemSettings extends \Piwik\Settings\Plugin\SystemSettings
     public $redisDatabase;
 
     /** @var Setting */
+    public $redisKeyPrefix;
+
+    /** @var Setting */
     public $redisPersistentConnection;
+
+    /** @var Setting */
+    public $redisUsername;
 
     /** @var Setting */
     public $redisPassword;
@@ -94,7 +100,9 @@ class SystemSettings extends \Piwik\Settings\Plugin\SystemSettings
         $this->redisPort = $this->createRedisPortSetting();
         $this->redisTimeout = $this->createRedisTimeoutSetting();
         $this->redisDatabase = $this->createRedisDatabaseSetting();
+        $this->redisKeyPrefix = $this->createRedisKeyPrefixSetting();
         $this->redisPersistentConnection = $this->createRedisPersistentConnectionSetting();
+        $this->redisUsername = $this->createRedisUsernameSetting();
         $this->redisPassword = $this->createRedisPasswordSetting();
         $this->queueEnabled = $this->createQueueEnabledSetting();
         $this->numQueueWorkers = $this->createNumberOfQueueWorkerSetting();
@@ -237,6 +245,31 @@ class SystemSettings extends \Piwik\Settings\Plugin\SystemSettings
         $this->addSetting($numQueueWorkers);
 
         return $numQueueWorkers;
+    }
+
+    private function createRedisUsernameSetting()
+    {
+        return $this->makeSetting('redisUsername', $default = '', FieldConfig::TYPE_STRING, function (FieldConfig $field) {
+            $field->title = Piwik::translate('QueuedTracking_RedisUsernameFieldTitle');
+            $field->condition = 'backend=="redis"';
+            $field->uiControl = FieldConfig::UI_CONTROL_TEXT;
+            // followed by a password field, browsers would otherwise fill in the Matomo login
+            $field->uiControlAttributes = array('size' => 128, 'autocomplete' => 'off');
+            $field->inlineHelp = Piwik::translate('QueuedTracking_RedisUsernameFieldHelp') . '</br>';
+            $field->validators[] = new CharacterLength(null, 128);
+        });
+    }
+
+    private function createRedisKeyPrefixSetting()
+    {
+        return $this->makeSetting('redisKeyPrefix', $default = '', FieldConfig::TYPE_STRING, function (FieldConfig $field) {
+            $field->title = Piwik::translate('QueuedTracking_RedisKeyPrefixFieldTitle');
+            $field->condition = 'backend=="redis"';
+            $field->uiControl = FieldConfig::UI_CONTROL_TEXT;
+            $field->uiControlAttributes = array('size' => 128);
+            $field->inlineHelp = Piwik::translate('QueuedTracking_RedisKeyPrefixFieldHelp') . '</br>';
+            $field->validators[] = new CharacterLength(null, 128);
+        });
     }
 
     private function createRedisPasswordSetting()

@@ -104,6 +104,28 @@ class SettingsTest extends IntegrationTestCase
         $this->settings->redisPassword->setValue(str_pad('4', 130, '4'));
     }
 
+    public function test_redisUsername_ShouldFail_IfMoreThan128CharctersGiven()
+    {
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('should contain at most 128 characters');
+
+        $this->settings->redisUsername->setValue(str_pad('4', 130, '4'));
+    }
+
+    public function test_redisKeyPrefix_ShouldFail_IfMoreThan128CharctersGiven()
+    {
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('should contain at most 128 characters');
+
+        $this->settings->redisKeyPrefix->setValue(str_pad('4', 130, '4'));
+    }
+
+    public function test_redisUsernameAndKeyPrefix_ShouldBeEmptyByDefault()
+    {
+        $this->assertSame('', $this->settings->redisUsername->getValue());
+        $this->assertSame('', $this->settings->redisKeyPrefix->getValue());
+    }
+
     public function test_queueEnabled_ShouldFail_IfEnabledButWrongConnectionDetail()
     {
         $this->expectException(\Exception::class);

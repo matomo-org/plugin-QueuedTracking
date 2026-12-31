@@ -82,6 +82,8 @@ class Factory
             $redis = new Queue\Backend\Redis();
             $redis->setDatabase($database);
             $redis->setUsePersistentConnection($settings->redisPersistentConnection->getValue());
+            $redis->setUsername($settings->redisUsername->getValue());
+            $redis->setKeyPrefix($settings->redisKeyPrefix->getValue());
         }
 
         $redis->setConfig($host, $port, $timeout, $password);
